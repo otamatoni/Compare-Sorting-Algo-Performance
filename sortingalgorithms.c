@@ -34,8 +34,22 @@ void insertionSort(Record *arr, int n)
 
 void selectionSort(Record *arr, int n)
 {
-    // TODO: Implement this sorting algorithm here.
-
+    int i, j, min;
+    Record temp;
+    
+    for (i = 0; i < n - 1; i++) {
+        min = i;
+        
+        for (j = i + 1; j < n; j++) {
+            if (arr[j].idNumber < arr[min].idNumber) {
+                min = j;
+            }
+        }
+        
+        temp = arr[i];
+        arr[i] = arr[min];
+        arr[min] = temp;
+    }
 }
 
 
