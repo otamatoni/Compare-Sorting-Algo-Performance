@@ -46,7 +46,33 @@ void c_insertionSort(Record *arr, int n)
 
 void c_selectionSort(Record *arr, int n)
 {
+                                                                                                int c = 0;
+    int i, j, min;                                                                              c++;
+    Record temp;                                                                                c++;
 
+                                                                                                c++; //for loop initialized
+    for (i = 0; i < n - 1; i++) {                                                               
+                                                                                                c++;
+                                                                                                c++;
+        min = i;                                                                                c++;
+        
+                                                                                                c++;
+        for (j = i + 1; j < n; j++) {
+                                                                                                c++;
+                                                                                                c++;
+
+                                                                                                c++;
+            if (arr[j].idNumber < arr[min].idNumber) {
+                min = j;                                                                        c++;
+            }
+        }
+        
+        temp = arr[i];                                                                          c++;
+        arr[i] = arr[min];                                                                      c++;
+        arr[min] = temp;                                                                        c++;
+    }                                                               
+                                                                                                c++;
+    printf("Count: %lld\n", c);
 }
 
 
