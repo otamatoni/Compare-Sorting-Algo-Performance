@@ -46,24 +46,7 @@ void c_insertionSort(Record *arr, int n)
 
 void c_selectionSort(Record *arr, int n)
 {
-    // TODO: Implement this sorting algorithm here.
-    for (int i = 0; i < n - 1; i++) {
-        int minIndex = i;
-        
-        // Find the index of the minimum element in the unsorted part of the array
-        for (int j = i + 1; j < n; j++) {
-            if (strcmp(arr[j].name, arr[minIndex].name) < 0) {
-                minIndex = j;
-            }
-        }
-        
-        // Swap the minimum element with the first unsorted element
-        if (minIndex != i) {
-            Record temp = arr[i];
-            arr[i] = arr[minIndex];
-            arr[minIndex] = temp;
-        }
-    }
+
 }
 
 
