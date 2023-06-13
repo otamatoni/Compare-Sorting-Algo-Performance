@@ -52,26 +52,26 @@ void c_selectionSort(Record *arr, int n)
 
                                                                                                 c++; //for loop initialized
     for (i = 0; i < n - 1; i++) {                                                               
-                                                                                                c++;
-                                                                                                c++;
-        min = i;                                                                                c++;
+                                                                                                c++; //for2
+                                                                                                c++; //for3
+        min = i;                                                                                c++; 
         
-                                                                                                c++;
+                                                                                                c++; //for loop initialized
         for (j = i + 1; j < n; j++) {
-                                                                                                c++;
-                                                                                                c++;
+                                                                                                c++; //for2
+                                                                                                c++; //for3
 
-                                                                                                c++;
+                                                                                                c++; //if
             if (arr[j].idNumber < arr[min].idNumber) {
                 min = j;                                                                        c++;
             }
-        }
+        }                                                                                       c++; //last for check
         
         temp = arr[i];                                                                          c++;
         arr[i] = arr[min];                                                                      c++;
         arr[min] = temp;                                                                        c++;
     }                                                               
-                                                                                                c++;
+                                                                                                c++; //last for check
     printf("Count: %lld\n", c);
 }
 
