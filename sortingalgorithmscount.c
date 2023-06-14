@@ -46,7 +46,7 @@ void c_insertionSort(Record *arr, int n)
 
 void c_selectionSort(Record *arr, int n)
 {
-                                                                                                int c = 0;
+                                                                                                long long c = 0;
     int i, j, min;                                                                              c++;
     Record temp;                                                                                c++;
 
