@@ -55,26 +55,24 @@ void selectionSort(Record *arr, int n)
 
 void merge(Record arr[], int p, int mid, int r)
 {
-    int i, j, k; // variable counters
-    int arr1 = mid - p + 1;
-    int arr2 = r - mid;
+    int i, j, k; // variable counters for looping
+    int arr1 = mid - p + 1; // size of left arr
+    int arr2 = r - mid; // size of right arr
 
-    Record *leftArr = malloc(sizeof(Record) * arr1);
-    Record *rightArr = malloc(sizeof(Record) * arr2);
+    Record *leftArr = malloc(sizeof(Record) * arr1); // memory allocation for left array
+    Record *rightArr = malloc(sizeof(Record) * arr2); // memory allocation for right array
 
     for (i = 0; i < arr1; i++)
-    {
-        leftArr[i] = arr[p + i];
-    }
+        leftArr[i] = arr[p + i]; // assigning the element in the left array
+
     for (j = 0; j < arr2; j++)
-    {
-        rightArr[j] = arr[mid + 1 + j];
-    }
+        rightArr[j] = arr[mid + 1 + j]; // assigning the element in the left array
 
     i = 0; 
     j = 0;
-    k = p;
+    k = p; // sets the index of k to the first index being sorted in the main array
 
+    // compares the left and right array elements and puts it into the main array
     while (i < arr1 && j < arr2)
     {
         if (leftArr[i].idNumber <= rightArr[j].idNumber)
@@ -90,6 +88,7 @@ void merge(Record arr[], int p, int mid, int r)
         k++;
     }
 
+    // adds the elemments that were left.
     while (i < arr1)
     {
         arr[k] = leftArr[i];
@@ -97,6 +96,7 @@ void merge(Record arr[], int p, int mid, int r)
         k++;
     }
 
+    // adds the elemments that were left.
     while (j < arr2)
     {
         arr[k] = rightArr[j];
@@ -108,14 +108,16 @@ void merge(Record arr[], int p, int mid, int r)
 
 void mergeSort(Record *arr, int p, int r)
 {
+    int mid;
+
     if (p < r) 
     {
-        int mid = p + (r - p) / 2;
+        mid = p + (r - p) / 2;
 
-        mergeSort(arr, p, mid);
-        mergeSort(arr, mid + 1, r);
+        mergeSort(arr, p, mid); // adding the count returned from the recurssion mergeSort
+        mergeSort(arr, mid + 1, r); // adding the count returned from the recurssion mergeSort
 
-        merge(arr, p, mid, r);
+        merge(arr, p, mid, r); // adding the count returned from the merge function
     }
 }
 

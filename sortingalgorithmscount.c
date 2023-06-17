@@ -78,76 +78,81 @@ void c_selectionSort(Record *arr, int n)
 
 int c_merge(Record arr[], int p, int mid, int r)
 {
-    int c = 0;
+    int c = 0; // counts the number of frequency 
+    int i, j, k; // variable counters for looping
+    int arr1 = mid - p + 1; // size of left arr
+    int arr2 = r - mid; // size of right arr
+    c += 3; // add 3 counts for declaring and initializing variables
 
-    int i, j, k; // variable counters
-    int arr1 = mid - p + 1;
-    int arr2 = r - mid;
-    c += 3;
+    Record *leftArr = malloc(sizeof(Record) * arr1); // memory allocation for left array
+    Record *rightArr = malloc(sizeof(Record) * arr2); // memory allocation for right array
+    c += 2; // add 2 counts for allocating memory on left and right array
 
-    Record *leftArr = malloc(sizeof(Record) * arr1);
-    Record *rightArr = malloc(sizeof(Record) * arr2);
-    c += 2; 
-
-    c++; // i =0
+    c += 1; // add count for initializing i for the for loop
     for (i = 0; i < arr1; i++)
     {
-        c += 2; // for
-        leftArr[i] = arr[p + i];
-        c++;
+        c += 2; // add 2 counts for the condition and increments for i
+        leftArr[i] = arr[p + i]; // assigning the element in the left array
+        c += 1; // add count for assigning element in the left array
     }
-    c++; // j = 0
+    c += 1; // add count for the last condition in the for loop
+
+    c += 1; // add count for initializing j for the for loop
     for (j = 0; j < arr2; j++)
     {
-        c += 2; // for
-        rightArr[j] = arr[mid + 1 + j];
-        c++;
+        c += 2; // add 2 counts for the condition and increments for j
+        rightArr[j] = arr[mid + 1 + j]; // assigning the element in the left array
+        c += 1; // add count for assigning element in the right array
     }
-    c += 2; // for extra 1 in the 2 or loops
+    c += 1; // add count for the last condition in the for loop
 
     i = 0; 
     j = 0;
-    k = p;
-    c += 3;
+    k = p; // sets the index of k to the first index being sorted in the main array
+    c += 3; // add 3 counts for initializing the variables
 
-    c++; // while loop + 1
+    // compares the left and right array elements and puts it into the main array
     while (i < arr1 && j < arr2)
     {
-        c++; // while
+        c += 1; // add count for each condition
+
+        c += 1; // add count for if condition
         if (leftArr[i].idNumber <= rightArr[j].idNumber)
         {
-            c++;
             arr[k] = leftArr[i];
             i++;
-            c += 2;
+            c += 2; // adds 2 count for assigning and incrementing
         }
         else
         {
             arr[k] = rightArr[j];
             j++;
-            c += 2;
+            c += 2; // adds 2 count for assigning and incrementing
         }
         k++;
-        c++;
+        c += 1; // adds 1 count for incrementing k
     }
+    c += 1; // add count for while loop last condition
 
-    c++;
+    // adds the elemments that were left.
     while (i < arr1)
     {
         arr[k] = leftArr[i];
         i++;
         k++;
-        c+=4;
+        c += 4; // adds 4 count for assigning, incrementing, and the condition in the while loop
     }
+    c += 1; // add count for while loop last condition
 
-    c++;
+    // adds the elemments that were left.
     while (j < arr2)
     {
         arr[k] = rightArr[j];
         j++;
         k++;
-        c+=4;
+        c += 4; // adds 4 count for assigning, incrementing, and the condition in the while loop 
     }
+    c += 1; // add count for while loop last condition
 
     return c;
 }
@@ -155,21 +160,21 @@ int c_merge(Record arr[], int p, int mid, int r)
 
 int c_mergeSort(Record *arr, int p, int r)
 {
-    int c = 0;
+    int c = 0; // counts the number of frequency 
 
-    // TODO: Implement this sorting algorithm here.
-    c++;
+    c += 1; // adds 1 count for the if condition
     if (p < r) 
     {
         int mid = p + (r - p) / 2;
-        c++;
+        c += 1; // adds 1 count for assigning
 
-        c += c_mergeSort(arr, p, mid);
-        c += c_mergeSort(arr, mid + 1, r);
+        c += c_mergeSort(arr, p, mid); // adding the count returned from the recurssion mergeSort
+        c += c_mergeSort(arr, mid + 1, r); // adding the count returned from the recurssion mergeSort
 
-        c += c_merge(arr, p, mid, r);
+        c += c_merge(arr, p, mid, r); // adding the count returned from the merge function
     }
-    return c;
+
+    return c; // returns the total frequency count to the main
 }
 
 
