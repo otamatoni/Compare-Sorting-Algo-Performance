@@ -186,7 +186,6 @@ int c_mergeSort(Record *arr, int p, int r)
 void c_shellSort(Record *arr, int n) {
                                                                                                     int c = 0;
 
-    // Define the gap sequence
     int gap = n / 2;                                                                                c++;
     
     while (gap > 0) {                                                                               c++; // while1 
@@ -195,7 +194,6 @@ void c_shellSort(Record *arr, int n) {
             Record temp = arr[i];                                                                   c++;
             int j = i;                                                                              c++;
             
-            // Shift elements that are greater than temp towards the beginning of the subarray
             while (j >= gap && arr[j - gap].idNumber > temp.idNumber) {                             c++; // while2
                 arr[j] = arr[j - gap];                                                              c++;
                 j -= gap;                                                                           c++;
@@ -205,7 +203,6 @@ void c_shellSort(Record *arr, int n) {
             arr[j] = temp;                                                                          c++;
         }
                                                                                                     c++; // for last check
-        // Update the gap
         gap /= 2;                                                                                   c++;
     }
                                                                                                     c++; // while1 last check
