@@ -15,30 +15,30 @@
 
 void c_insertionSort(Record *arr, int n)
 {
-                                                                                                long long c = 0;
+                                                            long long c = 0;
 
-    int ctr, j;                                                                                 c++;
-	Record key;                                                                                 c++;
+    int ctr, j;                                                                                 
+	Record key;                                                                                 
 	
-                                                                                                c++; // initialize for loop ctr
+                                                            c++; // initialize for loop ctr
 	for(ctr = 1; ctr < n; ctr++) 
-    {                                                                                           c++; // ctr < n
-                                                                                                c++; // ctr++ 
+    {                                                       c++; // ctr < n
+                                                            c++; // ctr++ 
 		
-        key = arr[ctr];                                                                         c++;
-		j = ctr - 1;                                                                            c++;
+        key = arr[ctr];                                     c++;
+		j = ctr - 1;                                        c++;
 		
 		while(j >= 0 && arr[j].idNumber > key.idNumber)
-		{                                                                                       c++; // while 
+		{                                                   c++; // while 
 
-			arr[j + 1] = arr[j];                                                                c++;
-			j = j -1;                                                                           c++;
+			arr[j + 1] = arr[j];                            c++;
+			j = j -1;                                       c++;
 		}
-                                                                                                c++; // final while check
+                                                            c++; // final while check
 
-		arr[j + 1] = key;	                                                                    c++;
+		arr[j + 1] = key;	                                c++;
 	}
-                                                                                                c++; // final for check
+                                                            c++; // final for check
 
     printf("Count: %lld\n", c);
 }
@@ -46,32 +46,32 @@ void c_insertionSort(Record *arr, int n)
 
 void c_selectionSort(Record *arr, int n)
 {
-                                                                                                long long c = 0;
-    int i, j, min;                                                                              c++;
-    Record temp;                                                                                c++;
+                                                            long long c = 0;
+    int i, j, min;                                                                              
+    Record temp;                                                                                
 
-                                                                                                c++; //for loop initialized
+                                                            c++; //for loop initialized
     for (i = 0; i < n - 1; i++) {                                                               
-                                                                                                c++; //for2
-                                                                                                c++; //for3
-        min = i;                                                                                c++; 
+                                                            c++; //for2
+                                                            c++; //for3
+        min = i;                                            c++; 
         
-                                                                                                c++; //for loop initialized
+                                                            c++; //for loop initialized
         for (j = i + 1; j < n; j++) {
-                                                                                                c++; //for2
-                                                                                                c++; //for3
+                                                            c++; //for2
+                                                            c++; //for3
 
-                                                                                                c++; //if
+                                                            c++; //if
             if (arr[j].idNumber < arr[min].idNumber) {
-                min = j;                                                                        c++;
+                min = j;                                    c++;
             }
-        }                                                                                       c++; //last for check
+        }                                                   c++; //last for check
         
-        temp = arr[i];                                                                          c++;
-        arr[i] = arr[min];                                                                      c++;
-        arr[min] = temp;                                                                        c++;
+        temp = arr[i];                                      c++;
+        arr[i] = arr[min];                                  c++;
+        arr[min] = temp;                                    c++;
     }                                                               
-                                                                                                c++; //last for check
+                                                            c++; //last for check
     printf("Count: %lld\n", c);
 }
 
@@ -82,7 +82,7 @@ int c_merge(Record arr[], int p, int mid, int r)
     int i, j, k; // variable counters for looping
     int arr1 = mid - p + 1; // size of left arr
     int arr2 = r - mid; // size of right arr
-    c += 3; // add 3 counts for declaring and initializing variables
+    c += 2; // add 2 counts for declaring and initializing variables
 
     Record *leftArr = malloc(sizeof(Record) * arr1); // memory allocation for left array
     Record *rightArr = malloc(sizeof(Record) * arr2); // memory allocation for right array
